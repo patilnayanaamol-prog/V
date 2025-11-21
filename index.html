@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पशु चिकित्सा सहायक Super Max Edition - Enhanced Pro Version with Animations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script src="https://unpkg.com/lucide-react@latest"></script>
+
+    <style>
+        .overflow-y-auto::-webkit-scrollbar {
+            width: 8px;
+        }
+        .overflow-y-auto::-webkit-scrollbar-thumb {
+            background-color: #9ca3af;
+            border-radius: 4px;
+        }
+        .overflow-x-auto {
+            overflow-x: auto;
+        }
+        .dark .bg-gray-100 { @apply bg-gray-900; }
+        .dark .bg-white { @apply bg-gray-800; }
+        .dark .text-gray-800 { @apply text-gray-200; }
+        .dark .text-gray-500 { @apply text-gray-400; }
+        .dark .text-gray-700 { @apply text-gray-300; }
+        .dark .border-gray-200 { @apply border-gray-700; }
+        .dark .bg-gray-50 { @apply bg-gray-800; }
+        .dark .bg-indigo-100 { @apply bg-indigo-900; }
+        .dark .bg-red-50 { @apply bg-red-900/20; }
+        .dark .bg-green-50 { @apply bg-green-900/20; }
+        .dark .bg-yellow-100 { @apply bg-yellow-900/20; }
+        .dark .bg-indigo-50 { @apply bg-indigo-900/20; }
+        .dark .border-gray-300 { @apply border-gray-600; }
+        .dark .bg-gray-200 { @apply bg-gray-700; }
+        .dark .hover\:bg-gray-50:hover { @apply hover:bg-gray-700; }
+        .dark .hover\:bg-indigo-100:hover { @apply hover:bg-indigo-800; }
+        .dark .bg-indigo-600 { @apply bg-indigo-500; }
+        .dark .text-indigo-700 { @apply text-indigo-300; }
+        .dark .border-indigo-500 { @apply border-indigo-400; }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        .slide-in-left { animation: slideInLeft 0.6s ease-out; }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .slide-in-right { animation: slideInRight 0.6s ease-out; }
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+        .bounce-in { animation: bounceIn 0.75s ease-out; }
+        @keyframes rotateIn { from { transform: rotate(-180deg); opacity: 0; } to { transform: rotate(0deg); opacity: 1; } }
+        .rotate-in { animation: rotateIn 0.8s ease-out; }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.5); } 50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.8); } }
+        .pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+        @keyframes staggerFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .stagger-fade { animation: staggerFade 0.4s ease-out forwards; }
+        .stagger-fade:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-fade:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-fade:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-fade:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-fade:nth-child(5) { animation-delay: 0.5s; }
+        @keyframes tabSlide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .tab-slide { animation: tabSlide 0.5s ease-out; }
+        @keyframes cardFlip { from { transform: perspective(1000px) rotateY(-180deg); opacity: 0; } to { transform: perspective(1000px) rotateY(0deg); opacity: 1; } }
+        .card-flip { animation: cardFlip 0.7s ease-out; }
+        @keyframes iconSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .icon-spin { animation: iconSpin 1s linear infinite; }
+        @keyframes hoverScale { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .hover-scale:hover { animation: hoverScale 0.3s ease-out; }
+        .dark .fade-in { animation: fadeIn 0.5s ease-out; } /* Ensure dark mode compatibility */
+    </style>
+</head>
+<body class="transition-colors duration-300">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Destructuring necessary imports from the global scope (Lucide Icons, React)
+        const { useState, useMemo, useEffect } = React;
+        const { Search, Calculator, BookOpen, Pill, AlertCircle, Heart, Activity, Syringe, Scale, Globe, Thermometer, Stethoscope, Shield, ClipboardList, Ambulance, FileText, Zap, X, Soup, Waves, Hand, Bell, Moon, SunMedium, Download, Info, PawPrint, Bandage, Home } = lucide;
+
+        // --- DATA MODULES (Unchanged from Previous - Kept Full for Length) ---
+
+        // 1. Translations (Extended with New Keys for Animations if Needed)
+        const translationsData = {
+          hindi: {
+            title: 'पशु चिकित्सा सहायक Super Max Enhanced Pro with Animations',
+            subtitle: 'विस्तृत रोग डेटाबेस | उन्नत कैलकुलेटर | ज़ूनोटिक अलर्ट | नस्ल जानकारी | प्राथमिक चिकित्सा किट | एनिमेटेड UI',
+            horse: 'घोड़ा', dog: 'कुत्ता', diseases: 'बीमारियां', doseCalc: 'डोज़ कैलकुलेटर',
+            vaccination: 'टीकाकरण', emergency: 'आपातकाल', abbreviations: 'संक्षिप्ताक्षर',
+            medicineDb: 'दवा डेटाबेस', vitals: 'वाइटल्स', zoonotic: 'ज़ूनोटिक रोग', nutrition: 'पोषण सलाह',
+            breeds: 'नस्ल जानकारी', firstAid: 'प्राथमिक चिकित्सा किट', all: 'सभी', search: 'खोजें...',
+            symptoms: 'लक्षण', treatment: 'उपचार', prevention: 'रोकथाम', calculate: 'गणना करें',
+            weight: 'वजन (Kg)', enterWeight: 'वजन डालें', selectMedicine: 'दवा चुनें',
+            doseResult: 'अनुशंसित डोज़', errorCalc: 'कृपया वजन और दवा चुनें।',
+            high: 'उच्च', medium: 'मध्यम', low: 'निम्न',
+            respiratory: 'श्वसन', digestive: 'पाचन', metabolic: 'चयापचय', musculoskeletal: 'मांसपेशीय',
+            infectious: 'संक्रामक', hoof: 'खुर की समस्या', skin: 'त्वचा',
+            medName: 'दवा का नाम', medType: 'प्रकार', safeDose: 'सुरक्षित डोज़', medRoute: 'मार्ग',
+            notes: 'टिप्पणियाँ', primary: 'प्राथमिक', booster: 'बूस्टर', schedule: 'टीकाकरण अनुसूची',
+            emergencyProtocols: 'आपातकालीन प्रोटोकॉल', action: 'त्वरित कार्रवाई',
+            normalTemp: 'सामान्य तापमान', normalPulse: 'सामान्य पल्स दर', normalResp: 'सामान्य श्वसन दर',
+            alertHuman: 'मानव स्वास्थ्य के लिए खतरा', careAdvice: 'देखभाल और सलाह',
+            adviceWeight: 'आदर्श वजन बनाए रखें।', adviceFiber: 'घोड़ों को उच्च फाइबर दें।',
+            adviceProtein: 'कुत्तों को उच्च गुणवत्ता वाला प्रोटीन दें।', adviceGeneral: 'पशु चिकित्सक से परामर्श करें।',
+            breedInfo: 'नस्ल विवरण', breedOrigin: 'उत्पत्ति', breedTraits: 'विशेषताएं', breedCare: 'देखभाल',
+            firstAidEssentials: 'आवश्यक सामग्री', firstAidUsage: 'उपयोग', export: 'एक्सपोर्ट करें', darkMode: 'डार्क मोड',
+            lightMode: 'लाइट मोड', disclaimer: 'अस्वीकरण: यह ऐप सूचनात्मक है। पेशेवर सलाह लें।', home: 'होम',
+            loading: 'लोड हो रहा है...', noResults: 'कोई परिणाम नहीं मिला।'
+          },
+          english: {
+            title: 'Animal Health Assistant Super Max Enhanced Pro with Animations',
+            subtitle: 'Detailed Disease Database | Advanced Calculator | Zoonotic Alerts | Breed Info | First Aid Kit | Animated UI',
+            horse: 'Horse', dog: 'Dog', diseases: 'Diseases', doseCalc: 'Dose Calculator',
+            vaccination: 'Vaccination', emergency: 'Emergency', abbreviations: 'Abbreviations',
+            medicineDb: 'Medicine Database', vitals: 'Vitals Monitor', zoonotic: 'Zoonotic Diseases', nutrition: 'Nutrition Advice',
+            breeds: 'Breed Information', firstAid: 'First Aid Kit', all: 'All', search: 'Search...',
+            symptoms: 'Symptoms', treatment: 'Treatment', prevention: 'Prevention', calculate: 'Calculate',
+            weight: 'Weight (Kg)', enterWeight: 'Enter Weight', selectMedicine: 'Select Medicine',
+            doseResult: 'Recommended Dose', errorCalc: 'Please enter weight and select a medicine.',
+            high: 'High', medium: 'Medium', low: 'Low',
+            respiratory: 'Respiratory', digestive: 'Digestive', metabolic: 'Metabolic', musculoskeletal: 'Musculoskeletal',
+            infectious: 'Infectious', hoof: 'Hoof Problems', skin: 'Skin',
+            medName: 'Medicine Name', medType: 'Type', safeDose: 'Safe Dose', medRoute: 'Route',
+            notes: 'Notes', primary: 'Primary', booster: 'Booster', schedule: 'Vaccination Schedule',
+            emergencyProtocols: 'Emergency Protocols', action: 'Immediate Action',
+            normalTemp: 'Normal Temp.', normalPulse: 'Normal Pulse Rate', normalResp: 'Normal Resp. Rate',
+            alertHuman: 'Risk to Human Health', careAdvice: 'Care & Advice',
+            adviceWeight: 'Maintain ideal body weight.', adviceFiber: 'Provide high forage/fiber for horses.',
+            adviceProtein: 'Ensure high quality protein for dogs.', adviceGeneral: 'Consult a veterinarian.',
+            breedInfo: 'Breed Details', breedOrigin: 'Origin', breedTraits: 'Traits', breedCare: 'Care Tips',
+            firstAidEssentials: 'Essential Items', firstAidUsage: 'Usage', export: 'Export', darkMode: 'Dark Mode',
+            lightMode: 'Light Mode', disclaimer: 'Disclaimer: This app is informational. Seek professional advice.', home: 'Home',
+            loading: 'Loading...', noResults: 'No results found.'
+          }
+        };
+
+        // 2. Vitals Data (Unchanged)
+        const vitalsData = {
+            horse: {
+                temp: '99.5 - 101.5 °F (37.5 - 38.6 °C)',
+                pulse: '28 - 44 beats/min',
+                resp: '10 - 24 breaths/min',
+                notes: 'Measure in calm state; exercise increases rates.'
+            },
+            dog: {
+                temp: '100.5 - 102.5 °F (38.0 - 39.2 °C)',
+                pulse: '60 - 140 beats/min',
+                resp: '15 - 35 breaths/min',
+                notes: 'Small breeds have higher rates; consult for puppies.'
+            }
+        };
+        
+        // 3. Nutrition Advice (Unchanged)
+        const nutritionAdvice = {
+            horse: [
+                { titleHi: 'फाइबर प्राथमिकता', titleEn: 'Fiber Priority', adviceHi: 'आहार का 50% से अधिक हिस्सा उच्च गुणवत्ता वाले चारे (भूसा, घास) से आना चाहिए।', adviceEn: 'Over 50% of the diet should consist of high-quality forage (hay, grass).' },
+                { titleHi: 'दाने सीमित करें', titleEn: 'Limit Grains', adviceHi: 'कोलिक और लैमिनिटिस को रोकने के लिए अनाज (दाना) की मात्रा सीमित रखें।', adviceEn: 'Limit concentrate feeds (grains) to prevent colic and laminitis.' },
+                { titleHi: 'नमक और पानी', titleEn: 'Salt and Water', adviceHi: 'हमेशा साफ पानी और एक साल्ट ब्लॉक उपलब्ध होना चाहिए।', adviceEn: 'Clean water and a salt block must always be available.' },
+                { titleHi: 'विटामिन सप्लीमेंट', titleEn: 'Vitamin Supplements', adviceHi: 'क्षेत्रीय घास की कमी के आधार पर विटामिन E और सेलेनियम दें।', adviceEn: 'Supplement Vitamin E and Selenium based on forage deficiencies.' },
+                { titleHi: 'व्यायाम के बाद रिकवरी', titleEn: 'Post-Exercise Recovery', adviceHi: 'व्यायाम के बाद इलेक्ट्रोलाइट्स और अतिरिक्त पानी दें।', adviceEn: 'Provide electrolytes and extra water after exercise.' }
+            ],
+            dog: [
+                { titleHi: 'प्रोटीन स्रोत', titleEn: 'Protein Source', adviceHi: 'उच्च गुणवत्ता वाले पशु प्रोटीन (मांस) को प्राथमिकता दें। यह मांसपेशियों के लिए आवश्यक है।', adviceEn: 'Prioritize high-quality animal proteins (meat). Essential for muscle mass.' },
+                { titleHi: 'फैट्स (Fats) का महत्व', titleEn: 'Importance of Fats', adviceHi: 'ओमेगा फैटी एसिड (Omega Fatty Acids) त्वचा और कोट स्वास्थ्य के लिए महत्वपूर्ण हैं।', adviceEn: 'Omega Fatty Acids are crucial for skin and coat health.' },
+                { titleHi: 'टेबल स्क्रैप्स से बचें', titleEn: 'Avoid Table Scraps', adviceHi: 'मानव भोजन (विशेषकर प्याज, लहसुन, चॉकलेट) जहरीला हो सकता है।', adviceEn: 'Human foods (especially onion, garlic, chocolate) can be toxic.' },
+                { titleHi: 'जॉइंट सपोर्ट', titleEn: 'Joint Support', adviceHi: 'बुजुर्ग कुत्तों के लिए ग्लूकोसामाइन और कोन्ड्रोइटिन शामिल करें।', adviceEn: 'Include glucosamine and chondroitin for senior dogs.' },
+                { titleHi: 'हाइड्रेशन टिप्स', titleEn: 'Hydration Tips', adviceHi: 'गर्म मौसम में हमेशा ताजा पानी उपलब्ध रखें और डिहाइड्रेशन के लक्षण देखें।', adviceEn: 'Keep fresh water available in hot weather and watch for dehydration signs.' }
+            ]
+        };
+        
+        // 4. Emergency Protocols (Unchanged)
+        const emergencyProtocols = {
+            colic: { titleHi: 'कोलिक (पेट दर्द)', titleEn: 'Colic (Abdominal Pain)', protocolHi: 'घोड़े को शांत रखें, उसे लोटने न दें, और तुरंत पशु चिकित्सक को बुलाएं। आपातकालीन दवाएं (जैसे फ्लुनिक्सिन) देने से पहले डॉक्टर से बात करें।', protocolEn: 'Keep the horse calm, prevent rolling, and call the vet immediately. Consult the vet before administering emergency meds (e.g., Flunixin).' },
+            fracture: { titleHi: 'फ्रैक्चर/गंभीर चोट', titleEn: 'Fracture/Severe Injury', protocolHi: 'घाव को स्थिर करें (Stabilize) - यदि संभव हो तो स्प्लिंट लगाएं। घाव को साफ कपड़े से ढकें। जानवर को हिलाएं नहीं।', protocolEn: 'Stabilize the wound - apply a splint if possible. Cover the wound with a clean cloth. Do not move the animal.' },
+            choking: { titleHi: 'गला अवरुद्ध (Choking)', titleEn: 'Choking/Esophageal Obstruction', protocolHi: 'घोड़ों के लिए: सिर नीचे रखें और तुरंत ट्यूबिंग के लिए डॉक्टर को बुलाएं। कुत्तों के लिए: Heimlich maneuver का प्रयास करें।', protocolEn: 'For horses: Keep head down and call vet for tubing immediately. For dogs: Attempt the Heimlich maneuver.' },
+            heatstroke: { titleHi: 'हीट स्ट्रोक', titleEn: 'Heatstroke', protocolHi: 'जानवर को ठंडी जगह ले जाएं, पानी से ठंडा करें (होस वॉटर), और IV फ्लुइड्स के लिए डॉक्टर बुलाएं।', protocolEn: 'Move to cool area, cool with water (hose), and call vet for IV fluids.' },
+            poisoning: { titleHi: 'विषाक्तता (Poisoning)', titleEn: 'Poisoning', protocolHi: 'विष का स्रोत हटाएं, उल्टी न करवाएं (डॉक्टर की सलाह पर), और तुरंत पॉइजन कंट्रोल को कॉल करें।', protocolEn: 'Remove poison source, do not induce vomiting (unless advised), call poison control immediately.' }
+        };
+
+        // 5. Zoonotic Alerts (Integrated)
+
+        // 6. Disease Data (Unchanged - Full List Kept)
+        const diseases = {
+          horse: [
+            // Respiratory (Extended)
+            { id: 1, nameHi: 'इन्फ्लूएंजा', nameEn: 'Equine Influenza', category: 'respiratory', urgency: 'medium', symptomsHi: ['बुखार 39-41°C', 'सूखी खांसी', 'नाक स्राव'], symptomsEn: ['Fever 39-41°C', 'Dry cough', 'Nasal discharge'], treatmentHi: ['आराम 21 दिन', 'NSAIDs', 'एंटीबायोटिक्स'], treatmentEn: ['Rest 21 days', 'NSAIDs', 'Antibiotics'], preventionHi: ['टीकाकरण 6 महीने'], preventionEn: ['Vaccination 6 months'], zoonotic: false },
+            { id: 2, nameHi: 'स्ट्रैंगल्स', nameEn: 'Strangles', category: 'respiratory', urgency: 'high', symptomsHi: ['गले सूजन', 'बुखार', 'लिम्फ नोड फोड़े'], symptomsEn: ['Throat swelling', 'Fever', 'Lymph node abscesses'], treatmentHi: ['अलगाव', 'पेनिसिलिन', 'गर्म सिकाई'], treatmentEn: ['Isolation', 'Penicillin', 'Warm compress'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: false },
+            { id: 3, nameHi: 'ईओआरसीआरटी (COPD)', nameEn: 'EORCT (COPD)', category: 'respiratory', urgency: 'medium', symptomsHi: ['खांसी', 'श्वास कष्ट', 'नाक फ्लेयरिंग'], symptomsEn: ['Cough', 'Breathing difficulty', 'Nasal flaring'], treatmentHi: ['ब्रोन्कोडाइलेटर्स', 'स्टेरॉयड्स'], treatmentEn: ['Bronchodilators', 'Steroids'], preventionHi: ['धूल-मुक्त बिस्तर'], preventionEn: ['Dust-free bedding'], zoonotic: false },
+            { id: 4, nameHi: 'प्लूरिसी', nameEn: 'Pleurisy', category: 'respiratory', urgency: 'high', symptomsHi: ['सांस लेते समय दर्द', 'बुखार'], symptomsEn: ['Pain on breathing', 'Fever'], treatmentHi: ['NSAIDs', 'एंटीबायोटिक्स'], treatmentEn: ['NSAIDs', 'Antibiotics'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: false },
+            { id: 5, nameHi: 'निमोनिया', nameEn: 'Pneumonia', category: 'respiratory', urgency: 'high', symptomsHi: ['बुखार', 'खांसी', 'सांस फूलना'], symptomsEn: ['Fever', 'Cough', 'Labored breathing'], treatmentHi: ['एंटीबायोटिक्स', 'सहायक देखभाल'], treatmentEn: ['Antibiotics', 'Supportive care'], preventionHi: ['स्वच्छ वातावरण'], preventionEn: ['Clean environment'], zoonotic: false },
+
+            // Digestive (Extended)
+            { id: 6, nameHi: 'कोलिक (स्पास्मोडिक)', nameEn: 'Spasmodic Colic', category: 'digestive', urgency: 'high', symptomsHi: ['पेट दर्द', 'लोटना', 'पसीना'], symptomsEn: ['Abdominal pain', 'Rolling', 'Sweating'], treatmentHi: ['बुस्कोपान', 'फ्लुनिक्सिन', 'घोड़ा चलाएं'], treatmentEn: ['Buscopan', 'Flunixin', 'Walk horse'], preventionHi: ['नियमित भोजन'], preventionEn: ['Regular feeding'], zoonotic: false },
+            { id: 7, nameHi: 'गैस्ट्रिक अल्सर', nameEn: 'Gastric Ulcers', category: 'digestive', urgency: 'medium', symptomsHi: ['भूख न लगना', 'दांत पीसना'], symptomsEn: ['Poor appetite', 'Grinding teeth'], treatmentHi: ['ओमेप्राज़ोल', 'आराम'], treatmentEn: ['Omeprazole', 'Rest'], preventionHi: ['नियमित चारा'], preventionEn: ['Frequent forage'], zoonotic: false },
+            { id: 8, nameHi: 'डायरिया', nameEn: 'Diarrhea', category: 'digestive', urgency: 'medium', symptomsHi: ['ढीला मल', 'निर्भरता'], symptomsEn: ['Loose stool', 'Dehydration'], treatmentHi: ['फ्लुइड थेरेपी', 'प्रोबायोटिक्स'], treatmentEn: ['Fluid therapy', 'Probiotics'], preventionHi: ['स्वच्छ भोजन'], preventionEn: ['Clean feed'], zoonotic: false },
+
+            // Metabolic (Extended)
+            { id: 9, nameHi: 'हाइपरलिपिडेमिया', nameEn: 'Hyperlipidaemia', category: 'metabolic', urgency: 'medium', symptomsHi: ['दूधिया रक्त', 'थकान'], symptomsEn: ['Milky blood', 'Fatigue'], treatmentHi: ['डाइट चेंज', 'व्यायाम'], treatmentEn: ['Diet change', 'Exercise'], preventionHi: ['कम स्टार्च आहार'], preventionEn: ['Low-starch diet'], zoonotic: false },
+            { id: 10, nameHi: 'हाइपोग्लाइसीमिया', nameEn: 'Hypoglycemia', category: 'metabolic', urgency: 'high', symptomsHi: ['कांपना', 'दौर्बल्य'], symptomsEn: ['Trembling', 'Weakness'], treatmentHi: ['ग्लूकोज इंजेक्शन'], treatmentEn: ['Glucose injection'], preventionHi: ['नियमित भोजन'], preventionEn: ['Regular meals'], zoonotic: false },
+
+            // Musculoskeletal (New Additions)
+            { id: 11, nameHi: 'साइनोवाइटिस', nameEn: 'Synovitis', category: 'musculoskeletal', urgency: 'medium', symptomsHi: ['जोड़ सूजन', 'लंगड़ापन'], symptomsEn: ['Joint swelling', 'Lameness'], treatmentHi: ['NSAIDs', 'आराम'], treatmentEn: ['NSAIDs', 'Rest'], preventionHi: ['ओवरवर्क से बचें'], preventionEn: ['Avoid overwork'], zoonotic: false },
+            { id: 12, nameHi: 'टेंडोनाइटिस', nameEn: 'Tendonitis', category: 'musculoskeletal', urgency: 'high', symptomsHi: ['टेंडन सूजन', 'दर्द'], symptomsEn: ['Tendon swelling', 'Pain'], treatmentHi: ['आइस थेरेपी', 'सपोर्ट बैंडेज'], treatmentEn: ['Ice therapy', 'Support bandage'], preventionHi: ['वार्म-अप'], preventionEn: ['Warm-up'], zoonotic: false },
+
+            // Infectious (Extended with Zoonotics)
+            { id: 13, nameHi: 'ईएचवी-1', nameEn: 'EHV-1', category: 'infectious', urgency: 'high', symptomsHi: ['बुखार', 'नाक स्राव', 'लंगड़ापन'], symptomsEn: ['Fever', 'Nasal discharge', 'Lameness'], treatmentHi: ['सहायक देखभाल', 'अलगाव'], treatmentEn: ['Supportive care', 'Isolation'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: true, humanRisk: 'गर्भवती महिलाओं के लिए जोखिम (Risk to pregnant women via respiratory).' },
+            { id: 14, nameHi: 'लैमिनिटिस', nameEn: 'Laminitis', category: 'metabolic', urgency: 'high', symptomsHi: ['खुर दर्द', 'डिजिटल पल्स'], symptomsEn: ['Hoof pain', 'Digital pulse'], treatmentHi: ['आइस थेरेपी', 'NSAIDs'], treatmentEn: ['Ice therapy', 'NSAIDs'], preventionHi: ['वजन प्रबंधन'], preventionEn: ['Weight management'], zoonotic: false },
+            { id: 15, nameHi: 'वेस्ट नाइल वायरस', nameEn: 'West Nile Virus', category: 'infectious', urgency: 'high', symptomsHi: ['मांसपेशी कमजोरी', 'कांपना'], symptomsEn: ['Muscle weakness', 'Tremors'], treatmentHi: ['सहायक देखभाल'], treatmentEn: ['Supportive care'], preventionHi: ['मच्छर नियंत्रण', 'टीकाकरण'], preventionEn: ['Mosquito control', 'Vaccination'], zoonotic: true, humanRisk: 'मच्छर काटने से (Mosquito-borne transmission).' },
+
+            // Hoof (New)
+            { id: 16, nameHi: 'थ्रश', nameEn: 'Thrush', category: 'hoof', urgency: 'low', symptomsHi: ['खराब गंध', 'काला स्राव'], symptomsEn: ['Foul odor', 'Black discharge'], treatmentHi: ['एंटीसेप्टिक क्लीनिंग'], treatmentEn: ['Antiseptic cleaning'], preventionHi: ['सूखा रखें'], preventionEn: ['Keep dry'], zoonotic: false },
+            { id: 17, nameHi: 'व्हाइट लाइन डिजीज', nameEn: 'White Line Disease', category: 'hoof', urgency: 'medium', symptomsHi: ['खुर में छेद'], symptomsEn: ['Holes in hoof'], treatmentHi: ['सर्जिकल डीब्रीडमेंट'], treatmentEn: ['Surgical debridement'], preventionHi: ['नियमित ट्रिमिंग'], preventionEn: ['Regular trimming'], zoonotic: false },
+
+            // Skin (Extended with Zoonotic)
+            { id: 18, nameHi: 'मैनजेस', nameEn: 'Mange', category: 'skin', urgency: 'medium', symptomsHi: ['बाल झड़ना', 'खुजली'], symptomsEn: ['Hair loss', 'Itching'], treatmentHi: ['आइवरमेक्टिन'], treatmentEn: ['Ivermectin'], preventionHi: ['कीट नियंत्रण'], preventionEn: ['Parasite control'], zoonotic: false },
+            { id: 19, nameHi: 'रिंगवर्म', nameEn: 'Ringworm', category: 'skin', urgency: 'low', symptomsHi: ['गोलाकार पैच', 'बाल झड़ना'], symptomsEn: ['Circular patches', 'Hair loss'], treatmentHi: ['एंटीफंगल', 'आइसोलेशन'], treatmentEn: ['Antifungal', 'Isolation'], preventionHi: ['स्वच्छता'], preventionEn: ['Hygiene'], zoonotic: true, humanRisk: 'त्वचा से त्वचा संपर्क (Skin-to-skin contact).' },
+            { id: 20, nameHi: 'स्वीट इच', nameEn: 'Sweet Itch', category: 'skin', urgency: 'medium', symptomsHi: ['पीठ पर खुजली', 'रैश'], symptomsEn: ['Back itching', 'Rash'], treatmentHi: ['स्टेरॉयड क्रीम'], treatmentEn: ['Steroid cream'], preventionHi: ['मक्खी कवर'], preventionEn: ['Fly sheets'], zoonotic: false },
+
+            // More Zoonotics
+            { id: 32, nameHi: 'लेप्टोस्पायरोसिस (घोड़ा)', nameEn: 'Leptospirosis (Equine)', category: 'infectious', urgency: 'high', symptomsHi: ['बुखार', 'आँखों में सूजन (मून ब्लाइंडनेस)', 'पीलिया'], symptomsEn: ['Fever', 'Eye inflammation (Moon Blindness)', 'Jaundice'], treatmentHi: ['एंटीबायोटिक्स (टेट्रासाइक्लिन)', 'सहायक देखभाल'], treatmentEn: ['Antibiotics (Tetracyclines)', 'Supportive care'], preventionHi: ['टीकाकरण (कुछ क्षेत्रों में)'], preventionEn: ['Vaccination (in some regions)'], zoonotic: true, humanRisk: 'संक्रमित मूत्र से सीधा संपर्क (Direct contact with infected urine).' },
+            { id: 21, nameHi: 'साल्मोनेलोसिस', nameEn: 'Salmonellosis', category: 'infectious', urgency: 'high', symptomsHi: ['डायरिया', 'बुखार'], symptomsEn: ['Diarrhea', 'Fever'], treatmentHi: ['फ्लुइड थेरेपी', 'एंटीबायोटिक्स'], treatmentEn: ['Fluid therapy', 'Antibiotics'], preventionHi: ['स्वच्छता'], preventionEn: ['Hygiene'], zoonotic: true, humanRisk: 'मल संपर्क से (Fecal-oral route).' },
+            { id: 22, nameHi: 'टेटनस', nameEn: 'Tetanus', category: 'infectious', urgency: 'high', symptomsHi: ['जबड़ा बंद', 'मांसपेशी अकड़न'], symptomsEn: ['Lockjaw', 'Muscle stiffness'], treatmentHi: ['एंटीटॉक्सिन', 'पेनिसिलिन'], treatmentEn: ['Antitoxin', 'Penicillin'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: false },
+          ],
+          dog: [
+            // Infectious (Extended)
+            { id: 101, nameHi: 'कनाइन पार्वोवायरस', nameEn: 'Canine Parvovirus', category: 'infectious', urgency: 'high', symptomsHi: ['खूनी दस्त', 'उल्टी', 'सुस्ती'], symptomsEn: ['Bloody diarrhea', 'Vomiting', 'Lethargy'], treatmentHi: ['IV फ्लुइड', 'एंटीबायोटिक्स', 'तापमान नियंत्रण'], treatmentEn: ['IV fluids', 'Antibiotics', 'Temperature control'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: false },
+            { id: 102, nameHi: 'बोरडेटेला', nameEn: 'Bordetella (Kennel Cough)', category: 'infectious', urgency: 'medium', symptomsHi: ['सूखी खांसी', 'नाक स्राव'], symptomsEn: ['Dry cough', 'Nasal discharge'], treatmentHi: ['सहायक देखभाल', 'एंटीबायोटिक्स यदि आवश्यक'], treatmentEn: ['Supportive care', 'Antibiotics if needed'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: false },
+            { id: 103, nameHi: 'डॉग डिस्टेंपर', nameEn: 'Canine Distemper', category: 'infectious', urgency: 'high', symptomsHi: ['बुखार', 'आंख/नाक स्राव', 'खांसी'], symptomsEn: ['Fever', 'Eye/Nose discharge', 'Cough'], treatmentHi: ['सहायक देखभाल', 'एंटीबायोटिक्स (माध्यमिक संक्रमण के लिए)'], treatmentEn: ['Supportive care', 'Antibiotics (for secondary infections)'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: false },
+            { id: 104, nameHi: 'रेबीज (कुत्ता)', nameEn: 'Rabies (Canine)', category: 'infectious', urgency: 'high', symptomsHi: ['व्यवहार परिवर्तन', 'अत्यधिक लार', 'लकवा'], symptomsEn: ['Behavior change', 'Excessive salivation', 'Paralysis'], treatmentHi: ['कोई इलाज नहीं (मृत्यु निश्चित)', 'आइसोलेशन'], treatmentEn: ['No cure (fatal)', 'Isolation'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: true, humanRisk: 'काटने या लार के संपर्क से (Bite or saliva contact).' },
+            { id: 105, nameHi: 'लेप्टोस्पायरोसिस (कुत्ता)', nameEn: 'Leptospirosis (Canine)', category: 'infectious', urgency: 'high', symptomsHi: ['बुखार', 'उल्टी', 'पीलिया', 'गुर्दे की विफलता'], symptomsEn: ['Fever', 'Vomiting', 'Jaundice', 'Kidney failure'], treatmentHi: ['एंटीबायोटिक्स (डॉक्सीसाइक्लिन)', 'IV फ्लुइड'], treatmentEn: ['Antibiotics (Doxycycline)', 'IV fluids'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: true, humanRisk: 'संक्रमित मूत्र से सीधा संपर्क (Direct contact with infected urine).' },
+
+            // Digestive
+            { id: 106, nameHi: 'गैस्ट्रोएंटेराइटिस', nameEn: 'Gastroenteritis', category: 'digestive', urgency: 'medium', symptomsHi: ['उल्टी', 'डायरिया'], symptomsEn: ['Vomiting', 'Diarrhea'], treatmentHi: ['फ्लुइड थेरेपी', 'डाइट चेंज'], treatmentEn: ['Fluid therapy', 'Diet change'], preventionHi: ['स्वच्छ भोजन'], preventionEn: ['Clean food'], zoonotic: false },
+            { id: 107, nameHi: 'फॉरेन बॉडी', nameEn: 'Foreign Body Ingestion', category: 'digestive', urgency: 'high', symptomsHi: ['उल्टी', 'पेट दर्द'], symptomsEn: ['Vomiting', 'Abdominal pain'], treatmentHi: ['सर्जरी यदि आवश्यक'], treatmentEn: ['Surgery if needed'], preventionHi: ['निगरानी'], preventionEn: ['Supervision'], zoonotic: false },
+
+            // Skin (Extended)
+            { id: 108, nameHi: 'अलर्जी डर्मेटाइटिस', nameEn: 'Allergic Dermatitis', category: 'skin', urgency: 'low', symptomsHi: ['खुजली', 'रैश'], symptomsEn: ['Itching', 'Rash'], treatmentHi: ['एंटीहिस्टामाइन'], treatmentEn: ['Antihistamines'], preventionHi: ['एलर्जन से बचें'], preventionEn: ['Avoid allergens'], zoonotic: false },
+            { id: 109, nameHi: 'हॉट स्पॉट्स', nameEn: 'Hot Spots', category: 'skin', urgency: 'medium', symptomsHi: ['गीला घाव', 'खुजली'], symptomsEn: ['Wet lesion', 'Itching'], treatmentHi: ['क्लिपिंग', 'एंटीबायोटिक क्रीम'], treatmentEn: ['Clipping', 'Antibiotic cream'], preventionHi: ['कोलर का उपयोग'], preventionEn: ['Use cone collar'], zoonotic: false },
+
+            // More Zoonotics
+            { id: 110, nameHi: 'ब्रुसेलोसिस', nameEn: 'Brucellosis', category: 'infectious', urgency: 'high', symptomsHi: ['बांझपन', 'जोड़ दर्द'], symptomsEn: ['Infertility', 'Joint pain'], treatmentHi: ['एंटीबायोटिक्स'], treatmentEn: ['Antibiotics'], preventionHi: ['टीकाकरण'], preventionEn: ['Vaccination'], zoonotic: true, humanRisk: 'दूध या ऊतक संपर्क से (Milk or tissue contact).' },
+            { id: 111, nameHi: 'रिंगवर्म (कुत्ता)', nameEn: 'Ringworm (Canine)', category: 'skin', urgency: 'low', symptomsHi: ['गोल पैच', 'बाल झड़ना'], symptomsEn: ['Circular patches', 'Hair loss'], treatmentHi: ['एंटीफंगल शैंपू'], treatmentEn: ['Antifungal shampoo'], preventionHi: ['स्वच्छता'], preventionEn: ['Hygiene'], zoonotic: true, humanRisk: 'त्वचा संपर्क (Skin contact).' }
+          ]
+        };
+        
+        // 7. Medicine Data (Unchanged)
+        const medicinesData = {
+          horse: [
+            { id: 1, nameHi: 'फ्लुनिक्सिन', nameEn: 'Flunixin', type: 'NSAID', safeDose: '1.1 mg/kg', route: 'IV/IM', notesHi: 'कोलिक और दर्द के लिए।', notesEn: 'For colic and pain.' },
+            { id: 2, nameHi: 'पेनिसिलिन', nameEn: 'Penicillin', type: 'Antibiotic', safeDose: '22000 IU/kg', route: 'IM', notesHi: 'ग्राम-पॉजिटिव संक्रमण।', notesEn: 'Gram-positive infections.' },
+            { id: 3, nameHi: 'ओमेप्राज़ोल', nameEn: 'Omeprazole', type: 'Anti-ulcer', safeDose: '4 mg/kg', route: 'Oral Paste', notesHi: 'गैस्ट्रिक अल्सर।', notesEn: 'Gastric ulcers.' },
+            { id: 4, nameHi: 'ड्यूट्राल', nameEn: 'Detrol', type: 'Antispasmodic', safeDose: '0.3-0.6 mg/kg', route: 'IV', notesHi: 'कोलिक स्पास्म के लिए।', notesEn: 'For colic spasms.' },
+            { id: 5, nameHi: 'ब्यूटाज़ोलिडिन', nameEn: 'Butazolidin', type: 'NSAID', safeDose: '2-4 mg/kg', route: 'Oral', notesHi: 'सूजन और दर्द।', notesEn: 'Inflammation and pain.' },
+            { id: 6, nameHi: 'आइवरमेक्टिन', nameEn: 'Ivermectin', type: 'Parasiticide', safeDose: '0.2 mg/kg', route: 'Oral Paste', notesHi: 'कीड़े और परजीवी।', notesEn: 'Worms and parasites.' }
+          ],
+          dog: [
+            { id: 101, nameHi: 'एमोक्सिसिलिन', nameEn: 'Amoxicillin', type: 'Antibiotic', safeDose: '10-20 mg/kg', route: 'Oral', notesHi: 'सामान्य संक्रमण।', notesEn: 'General infections.' },
+            { id: 102, nameHi: 'कैरोप्रोफेन', nameEn: 'Carprofen', type: 'NSAID', safeDose: '4.4 mg/kg', route: 'Oral', notesHi: 'दर्द और सूजन।', notesEn: 'Pain and inflammation.' },
+            { id: 103, nameHi: 'फिप्रोनिल', nameEn: 'Fipronil', type: 'Parasiticide', safeDose: 'Topical', route: 'Topical', notesHi: 'पिस्सू और किलनी।', notesEn: 'Fleas and Ticks.' },
+            { id: 104, nameHi: 'मेट्रोनिडाज़ोल', nameEn: 'Metronidazole', type: 'Antibiotic', safeDose: '10-25 mg/kg', route: 'Oral', notesHi: 'डायरिया और GI संक्रमण।', notesEn: 'Diarrhea and GI infections.' },
+            { id: 105, nameHi: 'प्रेडनिसोन', nameEn: 'Prednisone', type: 'Steroid', safeDose: '0.5-1 mg/kg', route: 'Oral', notesHi: 'एलर्जी और सूजन।', notesEn: 'Allergies and inflammation.' },
+            { id: 106, nameHi: 'सिप्रोफ्लॉक्सासिन', nameEn: 'Ciprofloxacin', type: 'Antibiotic', safeDose: '10-20 mg/kg', route: 'Oral', notesHi: 'यूटीआई और त्वचा संक्रमण।', notesEn: 'UTIs and skin infections.' }
+          ]
+        };
+        
+        // 8. Vaccination Schedules (Unchanged)
+        const vaccinationSchedules = {
+          horse: [
+            { nameHi: 'टेटनस', nameEn: 'Tetanus', primary: '4-6 महीने', booster: 'वार्षिक', urgency: 'high' },
+            { nameHi: 'इन्फ्लुएंजा', nameEn: 'Influenza', primary: '6-9 महीने', booster: '6-मासिक', urgency: 'medium' },
+            { nameHi: 'ईहर्पीसवायरस', nameEn: 'Herpesvirus', primary: '5-6 महीने', booster: '6-मासिक', urgency: 'high' },
+            { nameHi: 'ईडब्ल्यूएस', nameEn: 'EWS', primary: '6 महीने', booster: 'वार्षिक', urgency: 'medium' },
+            { nameHi: 'राइनोप्न्यूमोनाइटिस', nameEn: 'Rhinopneumonitis', primary: '6 महीने', booster: 'वार्षिक', urgency: 'high' }
+          ],
+          dog: [
+            { nameHi: 'पार्वो/डिस्टमपर (DHPP)', nameEn: 'Parvo/Distemper (DHPP)', primary: '6, 9, 12 सप्ताह', booster: 'वार्षिक', urgency: 'high' },
+            { nameHi: 'रेबीज', nameEn: 'Rabies', primary: '16 सप्ताह', booster: '1-3 वर्ष', urgency: 'high' },
+            { nameHi: 'बोरडेटेला', nameEn: 'Bordetella', primary: '6-8 सप्ताह', booster: '6-मासिक', urgency: 'medium' },
+            { nameHi: 'लेप्टो', nameEn: 'Lepto', primary: '12 सप्ताह', booster: 'वार्षिक', urgency: 'high' },
+            { nameHi: 'लाइम डिजीज', nameEn: 'Lyme Disease', primary: '12 सप्ताह', booster: 'वार्षिक', urgency: 'medium' }
+          ]
+        };
+        
+        // 9. Abbreviations (Unchanged)
+        const abbreviationsData = [
+          { term: 'NSAID', full: 'Non-Steroidal Anti-Inflammatory Drug' },
+          { term: 'IV', full: 'Intravenous (नसों के माध्यम से)' },
+          { term: 'IM', full: 'Intramuscular (मांसपेशियों के माध्यम से)' },
+          { term: 'COPD', full: 'Chronic Obstructive Pulmonary Disease' },
+          { term: 'EHV', full: 'Equine Herpesvirus' },
+          { term: 'DHPP', full: 'Distemper, Hepatitis, Parvovirus, Parainfluenza' },
+          { term: 'UTI', full: 'Urinary Tract Infection' },
+          { term: 'GI', full: 'Gastrointestinal' },
+          { term: 'EWS', full: 'Equine West Nile Virus' },
+          { term: 'IU', full: 'International Units' }
+        ];
+
+        // 10. Breed Information Data (Unchanged)
+        const breedInfo = {
+          horse: [
+            { id: 1, nameHi: 'अरेबियन', nameEn: 'Arabian', originHi: 'मध्य पूर्व', originEn: 'Middle East', traitsHi: ['तेज, सहनशक्ति, सुंदर सिर', 'Fast, endurance, beautiful head'], careHi: 'नियमित व्यायाम और उच्च गुणवत्ता चारा।', careEn: 'Regular exercise and high-quality forage.' },
+            { id: 2, nameHi: 'थोरब्रेड', nameEn: 'Thoroughbred', originHi: 'इंग्लैंड', originEn: 'England', traitsHi: ['दौड़ने के लिए तेज, ऊर्जावान', 'Fast for racing, energetic'], careHi: 'उच्च ऊर्जा आहार और ट्रेनिंग।', careEn: 'High-energy diet and training.' },
+            { id: 3, nameHi: 'क्वार्टर हॉर्स', nameEn: 'Quarter Horse', originHi: 'अमेरिका', originEn: 'USA', traitsHi: ['छोटी दूरी स्प्रिंट, बहुमुखी', 'Short sprint, versatile'], careHi: 'मांसपेशी निर्माण आहार।', careEn: 'Muscle-building diet.' }
+          ],
+          dog: [
+            { id: 101, nameHi: 'लैब्राडोर रिट्रीवर', nameEn: 'Labrador Retriever', originHi: 'कनाडा', originEn: 'Canada', traitsHi: ['मित्रवत, बुद्धिमान, सक्रिय', 'Friendly, intelligent, active'], careHi: 'दैनिक व्यायाम और मानसिक उत्तेजना।', careEn: 'Daily exercise and mental stimulation.' },
+            { id: 102, nameHi: 'जर्मन शेफर्ड', nameEn: 'German Shepherd', originHi: 'जर्मनी', originEn: 'Germany', traitsHi: ['साहसी, वफादार, रक्षक', 'Courageous, loyal, protective'], careHi: 'कठोर ट्रेनिंग और संतुलित आहार।', careEn: 'Rigorous training and balanced diet.' },
+            { id: 103, nameHi: 'गोल्डन रिट्रीवर', nameEn: 'Golden Retriever', originHi: 'स्कॉटलैंड', originEn: 'Scotland', traitsHi: ['सौम्य, उत्साही, परिवार-अनुकूल', 'Gentle, enthusiastic, family-friendly'], careHi: 'नियमित ग्रूमिंग और खेल।', careEn: 'Regular grooming and play.' }
+          ]
+        };
+
+        // 11. First Aid Kit Essentials (Unchanged)
+        const firstAidKit = {
+          horse: [
+            { itemHi: 'बैंडेज', itemEn: 'Bandages', usageHi: 'घाव ढकने के लिए।', usageEn: 'For covering wounds.' },
+            { itemHi: 'आइस पैक', itemEn: 'Ice Packs', usageHi: 'सूजन कम करने के लिए।', usageEn: 'To reduce swelling.' },
+            { itemHi: 'थर्मामीटर', itemEn: 'Thermometer', usageHi: 'तापमान मापने के लिए।', usageEn: 'For temperature measurement.' },
+            { itemHi: 'ग्लव्स', itemEn: 'Gloves', usageHi: 'संक्रमण रोकने के लिए।', usageEn: 'To prevent infection.' },
+            { itemHi: 'स्किसर्स', itemEn: 'Scissors', usageHi: 'बैंडेज काटने के लिए।', usageEn: 'For cutting bandages.' }
+          ],
+          dog: [
+            { itemHi: 'मुजल', itemEn: 'Muzzle', usageHi: 'काटने से बचाने के लिए।', usageEn: 'To prevent biting.' },
+            { itemHi: 'गॉज पैड्स', itemEn: 'Gauze Pads', usageHi: 'रक्त रोकने के लिए।', usageEn: 'To stop bleeding.' },
+            { itemHi: 'टॉनिक', itemEn: 'Tourniquet', usageHi: 'गंभीर रक्तस्राव के लिए।', usageEn: 'For severe bleeding.' },
+            { itemHi: 'सैनिटाइजर', itemEn: 'Sanitizer', usageHi: 'सफाई के लिए।', usageEn: 'For cleaning.' },
+            { itemHi: 'टिक रिमूवर', itemEn: 'Tick Remover', usageHi: 'कीड़े हटाने के लिए।', usageEn: 'For tick removal.' }
+          ]
+        };
+
+
+        // --- Main Component (Enhanced with Animation Hooks) ---
+
+        const VetApp = () => {
+          const [activeTab, setActiveTab] = useState('diseases');
+          const [selectedAnimal, setSelectedAnimal] = useState('horse');
+          const [selectedDisease, setSelectedDisease] = useState(null);
+          const [searchTerm, setSearchTerm] = useState('');
+          const [globalSearchTerm, setGlobalSearchTerm] = useState('');
+          const [language, setLanguage] = useState('hindi');
+          const [categoryFilter, setCategoryFilter] = useState('all');
+          const [weight, setWeight] = useState('');
+          const [selectedMedicine, setSelectedMedicine] = useState('');
+          const [calculatedDose, setCalculatedDose] = useState(null);
+          const [darkMode, setDarkMode] = useState(false);
+          const [loading, setLoading] = useState(false);
+          const [exportData, setExportData] = useState('');
+          const [tabAnimationKey, setTabAnimationKey] = useState(0); // New: For Tab Animation Trigger
+
+          const t = translationsData[language];
+          const allCategories = ['all', 'respiratory', 'digestive', 'metabolic', 'musculoskeletal', 'infectious', 'hoof', 'skin'];
+
+          // Apply Dark Mode Class
+          useEffect(() => {
+            document.body.classList.toggle('dark', darkMode);
+          }, [darkMode]);
+
+          // Trigger Tab Animation on Change
+          useEffect(() => {
+            setTabAnimationKey(prev => prev + 1);
+          }, [activeTab]);
+
+          // Global Search Filter
+          const globalFilteredDiseases = useMemo(() => {
+            if (!globalSearchTerm) return diseases[selectedAnimal];
+            return diseases[selectedAnimal].filter(disease => {
+              const name = language === 'hindi' ? disease.nameHi : disease.nameEn;
+              return name.toLowerCase().includes(globalSearchTerm.toLowerCase());
+            });
+          }, [globalSearchTerm, selectedAnimal, language]);
+
+          // Filtered and searched disease list
+          const filteredDiseases = useMemo(() => {
+            let list = activeTab === 'diseases' ? diseases[selectedAnimal] : globalFilteredDiseases;
+            
+            if (activeTab === 'zoonotic') {
+                list = list.filter(disease => disease.zoonotic === true);
+            }
+
+            return list
+              .filter(disease => {
+                const name = language === 'hindi' ? disease.nameHi : disease.nameEn;
+                const matchesSearch = !searchTerm || name.toLowerCase().includes(searchTerm.toLowerCase());
+                const matchesCategory = categoryFilter === 'all' || disease.category === categoryFilter;
+                return matchesSearch && matchesCategory;
+              })
+              .sort((a, b) => {
+                const urgencyOrder = { high: 1, medium: 2, low: 3 };
+                return urgencyOrder[a.urgency] - urgencyOrder[b.urgency];
+              });
+          }, [selectedAnimal, searchTerm, categoryFilter, language, activeTab, globalSearchTerm, diseases]);
+
+          // Enhanced Dose Calculation
+          const handleCalculateDose = () => {
+            setLoading(true);
+            setTimeout(() => {
+              const medList = medicinesData[selectedAnimal];
+              const selectedMedDetails = medList.find(m => (language === 'hindi' ? m.nameHi : m.nameEn) === selectedMedicine);
+
+              if (!selectedMedDetails || !weight || isNaN(parseFloat(weight))) {
+                setCalculatedDose(t.errorCalc);
+                setLoading(false);
+                return;
+              }
+
+              const w = parseFloat(weight);
+              const doseString = selectedMedDetails.safeDose;
+
+              let doseText = '';
+              if (doseString.includes('mg/kg') || doseString.includes('IU/kg')) {
+                const parts = doseString.split(' ');
+                const doseRange = parts[0].split('-').map(Number);
+                const unit = parts[1].split('/')[0];
+
+                if (doseRange.length === 2) {
+                  const minDose = (doseRange[0] * w).toFixed(2);
+                  const maxDose = (doseRange[1] * w).toFixed(2);
+                  doseText = `${t.doseResult}: <strong>${minDose} - ${maxDose} ${unit}</strong>`;
+                } else {
+                  const finalDose = (doseRange[0] * w).toFixed(2);
+                  doseText = `${t.doseResult}: <strong>${finalDose} ${unit}</strong>`;
+                }
+              } else {
+                doseText = `${t.doseResult}: <strong>${doseString}</strong>`;
+              }
+              setCalculatedDose(doseText);
+              setLoading(false);
+            }, 800); // Increased for visible loading animation
+          };
+
+          // Export Function
+          const handleExport = () => {
+            if (calculatedDose) {
+              const data = `Dose Calculation for ${selectedAnimal}: ${calculatedDose}\nGenerated on: ${new Date().toLocaleDateString()}`;
+              const blob = new Blob([data], { type: 'text/plain' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'vet_dose_calc.txt';
+              a.click();
+              URL.revokeObjectURL(url);
+            } else if (selectedDisease) {
+              const data = `${language === 'hindi' ? selectedDisease.nameHi : selectedDisease.nameEn}\nSymptoms: ${JSON.stringify(language === 'hindi' ? selectedDisease.symptomsHi : selectedDisease.symptomsEn)}\nTreatment: ${JSON.stringify(language === 'hindi' ? selectedDisease.treatmentHi : selectedDisease.treatmentEn)}`;
+              // Similar export logic...
+            }
+          };
+
+          // --- RENDER HELPERS (Enhanced with More Animations) ---
+
+          const getUrgencyColor = (urgency) => {
+            switch (urgency) {
+              case 'high': return 'bg-red-500';
+              case 'medium': return 'bg-yellow-500';
+              case 'low': return 'bg-green-500';
+              default: return 'bg-gray-400';
+            }
+          };
+          
+          const ZoonoticWarning = ({ risk }) => (
+              <div className="mt-4 p-4 bg-red-100 dark:bg-red-900/20 border-l-4 border-red-600 rounded-lg flex items-start shadow-inner fade-in slide-in-right">
+                  <Bell className="w-6 h-6 mr-3 mt-1 text-red-600 flex-shrink-0 pulse-glow" />
+                  <div>
+                      <h4 className="text-lg font-bold text-red-800 dark:text-red-200 bounce-in">{t.alertHuman}!</h4>
+                      <p className="text-sm text-red-700 dark:text-red-300">
+                          <strong>({t.prevention}):</strong> {risk}
+                          <br />
+                          <span className="font-semibold mt-1 block">याद रखें: उचित स्वच्छता (Hygiene) अपनाएं और दस्ताने पहनें। Remember: Practice hygiene and wear gloves.</span>
+                      </p>
+                  </div>
+              </div>
+          );
+
+          // Loading Spinner (Enhanced)
+          const LoadingSpinner = () => (
+            <div className="flex justify-center items-center py-8">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 icon-spin"></div>
+              <span className="ml-2 text-gray-500 fade-in">{t.loading}</span>
+            </div>
+          );
+
+          // 1. Render Disease List & Details (More Animations: Stagger on List, Flip on Card)
+          const RenderDiseaseTab = () => (
+            <div key={tabAnimationKey} className="p-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 tab-slide">
+              <div className="w-full md:w-1/3 bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md max-h-[80vh] overflow-y-auto border border-gray-200 dark:border-gray-700 slide-in-left">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-indigo-700 dark:text-indigo-300 rotate-in">
+                  <BookOpen className="w-5 h-5 mr-2" />
+                  {activeTab === 'zoonotic' ? t.zoonotic : t.diseases} ({t[selectedAnimal]})
+                </h3>
+
+                {/* Search Input */}
+                <div className="mb-3 relative fade-in">
+                  <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400 dark:text-gray-500" />
+                  <input
+                    type="text"
+                    placeholder={t.search}
+                    className="w-full py-2 pl-10 pr-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-indigo-500 focus:border-indigo-500 hover-scale"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                </div>
+
+                {/* Global Search Hint */}
+                {globalSearchTerm && (
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2 bounce-in">Global search active: "{globalSearchTerm}"</p>
+                )}
+
+                {/* Category Filter */}
+                {activeTab !== 'zoonotic' && (
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {allCategories.map((cat, index) => (
+                        <button
+                          key={cat}
+                          onClick={() => setCategoryFilter(cat)}
+                          className={`text-xs px-3 py-1 rounded-full transition duration-150 stagger-fade hover-scale ${
+                            categoryFilter === cat
+                              ? 'bg-indigo-600 text-white font-semibold pulse-glow'
+                              : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-indigo-100 dark:hover:bg-indigo-800'
+                          }`}
+                          style={{ animationDelay: `${index * 0.1}s` }}
+                        >
+                          {t[cat] || cat}
+                        </button>
+                      ))}
+                    </div>
+                )}
+
+                {/* Disease List with Stagger */}
+                <ul className="space-y-2">
+                  {loading ? <LoadingSpinner /> : filteredDiseases.length > 0 ? (
+                    filteredDiseases.map((disease, index) => (
+                      <li
+                        key={disease.id}
+                        className={`p-3 rounded-lg cursor-pointer transition duration-200 flex justify-between items-center border stagger-fade hover-scale ${
+                          selectedDisease && selectedDisease.id === disease.id
+                            ? 'bg-indigo-100 dark:bg-indigo-900 border-indigo-500 dark:border-indigo-400 card-flip'
+                            : 'bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-700'
+                        }`}
+                        onClick={() => setSelectedDisease(disease)}
+                        style={{ animationDelay: `${index * 0.05}s` }}
+                      >
+                        <span className="font-medium text-gray-800 dark:text-gray-200">
+                          {language === 'hindi' ? disease.nameHi : disease.nameEn}
+                        </span>
+                        {disease.zoonotic && (
+                            <Waves className="w-4 h-4 text-red-500 ml-2 icon-spin" title="Zoonotic Risk" />
+                        )}
+                        <span className={`text-xs px-2 py-0.5 rounded-full text-white ${getUrgencyColor(disease.urgency)} pulse-glow`}>
+                          {t[disease.urgency]}
+                        </span>
+                      </li>
+                    ))
+                  ) : (
+                    <p className="text-gray-500 dark:text-gray-400 mt-4 fade-in">{t.noResults}</p>
+                  )}
+                </ul>
+              </div>
+
+              {/* Disease Detail Panel */}
+              <div className="w-full md:w-2/3 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 slide-in-right">
+                {selectedDisease ? (
+                  <div className="card-flip">
+                    <div className="flex justify-between items-start mb-4">
+                      <h2 className="text-2xl font-extrabold text-indigo-800 dark:text-indigo-200 bounce-in">
+                        {language === 'hindi' ? selectedDisease.nameHi : selectedDisease.nameEn}
+                      </h2>
+                      <div className="flex items-center space-x-2">
+                        <button onClick={handleExport} className="p-2 text-indigo-600 hover:text-indigo-800 hover-scale">
+                          <Download className="w-5 h-5" />
+                        </button>
+                        <button onClick={() => setSelectedDisease(null)} className="text-gray-500 hover:text-red-500 hover-scale">
+                          <X className="w-6 h-6" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className={`text-sm px-3 py-1 rounded-full inline-block text-white mb-4 ${getUrgencyColor(selectedDisease.urgency)} pulse-glow`}>
+                      {t.urgency}: {t[selectedDisease.urgency]}
+                    </div>
+                    
+                    {/* Zoonotic Warning */}
+                    {selectedDisease.zoonotic && (
+                        <ZoonoticWarning risk={selectedDisease.humanRisk || 'मानव जोखिम (Human risk via contact).'} />
+                    )}
+
+                    {/* Details Section */}
+                    <div className="space-y-6 mt-6">
+                      {/* Symptoms */}
+                      <div className="p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-r-lg shadow-sm fade-in">
+                        <h3 className="flex items-center text-lg font-bold text-red-700 dark:text-red-300 mb-2 rotate-in">
+                          <Activity className="w-5 h-5 mr-2 icon-spin" /> {t.symptoms}
+                        </h3>
+                        <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                          {(language === 'hindi' ? selectedDisease.symptomsHi : selectedDisease.symptomsEn).map((s, i) => (
+                            <li key={i} className="stagger-fade">{s}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Treatment */}
+                      <div className="p-4 bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 rounded-r-lg shadow-sm slide-in-left">
+                        <h3 className="flex items-center text-lg font-bold text-green-700 dark:text-green-300 mb-2 bounce-in">
+                          <Stethoscope className="w-5 h-5 mr-2" /> {t.treatment}
+                        </h3>
+                        <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                          {(language === 'hindi' ? selectedDisease.treatmentHi : selectedDisease.treatmentEn).map((tr, i) => (
+                            <li key={i} className="stagger-fade">{tr}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Prevention */}
+                      <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 rounded-r-lg shadow-sm slide-in-right">
+                        <h3 className="flex items-center text-lg font-bold text-blue-700 dark:text-blue-300 mb-2 fade-in">
+                          <Shield className="w-5 h-5 mr-2 pulse-glow" /> {t.prevention}
+                        </h3>
+                        <p className="text-gray-700 dark:text-gray-300 stagger-fade">
+                          {language === 'hindi' ? selectedDisease.preventionHi : selectedDisease.preventionEn}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="h-full flex items-center justify-center text-center text-gray-500 dark:text-gray-400 fade-in">
+                    <p className="text-xl">
+                      <ClipboardList className="w-12 h-12 mx-auto mb-3 text-indigo-400 dark:text-indigo-500 rotate-in" />
+                      {t.diseases} ki list se koi <strong>बीमारी चुनें</strong> ya use <strong>खोजें</strong>।
+                      <br />Or use global search in header for quick lookup.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+
+          // 2. Render Dose Calculator (Animations on Button, Result)
+          const RenderDoseCalcTab = () => {
+              const medList = medicinesData[selectedAnimal];
+              const medOptions = medList.map(m => language === 'hindi' ? m.nameHi : m.nameEn);
+
+              return (
+                <div key={tabAnimationKey} className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-lg mx-auto mt-8 border border-gray-200 dark:border-gray-700 tab-slide bounce-in">
+                  <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-6 flex items-center rotate-in">
+                    <Calculator className="w-6 h-6 mr-2 icon-spin" /> {t.doseCalc}
+                  </h2>
+
+                  {/* Animal Selection with Animations */}
+                  <div className="mb-4 fade-in">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t.horse} / {t.dog}</label>
+                      <div className="flex space-x-4">
+                        <button
+                          onClick={() => {setSelectedAnimal('horse'); setCalculatedDose(null); setSelectedMedicine('');}}
+                          className={`px-4 py-2 rounded-full font-semibold transition stagger-fade hover-scale ${selectedAnimal === 'horse' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                        >
+                          {t.horse}
+                        </button>
+                        <button
+                          onClick={() => {setSelectedAnimal('dog'); setCalculatedDose(null); setSelectedMedicine('');}}
+                          className={`px-4 py-2 rounded-full font-semibold transition stagger-fade hover-scale ${selectedAnimal === 'dog' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                        >
+                          {t.dog}
+                        </button>
+                      </div>
+                  </div>
+
+                  {/* Weight Input */}
+                  <div className="mb-4 slide-in-left">
+                    <label htmlFor="weight" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      {t.weight}
+                    </label>
+                    <input
+                      type="number"
+                      id="weight"
+                      value={weight}
+                      onChange={(e) => {setWeight(e.target.value); setCalculatedDose(null);}}
+                      placeholder={t.enterWeight}
+                      className="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-indigo-500 focus:border-indigo-500 hover-scale"
+                    />
+                  </div>
+
+                  {/* Medicine Selection */}
+                  <div className="mb-6 slide-in-right">
+                    <label htmlFor="medicine" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      {t.selectMedicine}
+                    </label>
+                    <select
+                      id="medicine"
+                      value={selectedMedicine}
+                      onChange={(e) => {setSelectedMedicine(e.target.value); setCalculatedDose(null);}}
+                      className="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-indigo-500 focus:border-indigo-500 hover-scale"
+                    >
+                      <option value="">-- {t.selectMedicine} --</option>
+                      {medOptions.map((med, i) => (
+                        <option key={i} value={med} className="stagger-fade">{med}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Calculate Button with Enhanced Animation */}
+                  <button
+                    onClick={handleCalculateDose}
+                    disabled={loading}
+                    className="w-full py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition duration-150 flex items-center justify-center disabled:opacity-50 hover-scale pulse-glow"
+                  >
+                    {loading ? <LoadingSpinner /> : (
+                      <>
+                        <Zap className="w-5 h-5 mr-2 icon-spin" />
+                        {t.calculate}
+                      </>
+                    )}
+                  </button>
+
+                  {/* Result Display with Export */}
+                  {calculatedDose && (
+                    <div className="mt-6 p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-300 dark:border-indigo-600 rounded-lg card-flip bounce-in">
+                      <p className="text-lg font-semibold text-indigo-800 dark:text-indigo-200" dangerouslySetInnerHTML={{ __html: calculatedDose }}></p>
+                      <button onClick={handleExport} className="mt-2 text-sm text-indigo-600 hover:underline hover-scale">
+                        <Download className="w-4 h-4 inline mr-1 rotate-in" /> {t.export}
+                      </button>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 fade-in">**Disclaimer:** *Pashu Chikitsak ki salah antim hogi. / Vet advice is final.*</p>
+                    </div>
+                  )}
+                </div>
+              );
+          };
+
+          // 3. Render Medicine Database (Table Rows Animate)
+          const RenderMedicineDBTab = () => {
+              const medList = medicinesData[selectedAnimal];
+              const [medSearchTerm, setMedSearchTerm] = useState('');
+
+              const filteredMeds = medList.filter(med => {
+                const name = language === 'hindi' ? med.nameHi : med.nameEn;
+                return name.toLowerCase().includes(medSearchTerm.toLowerCase());
+              });
+
+              return (
+                <div key={tabAnimationKey} className="p-4 tab-slide">
+                  <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-4 flex items-center rotate-in">
+                    <Pill className="w-6 h-6 mr-2 icon-spin" /> {t.medicineDb} ({t[selectedAnimal]})
+                  </h2>
+
+                  {/* Search and Animal Switch */}
+                  <div className="flex flex-col md:flex-row md:justify-between items-center mb-4 space-y-3 md:space-y-0 fade-in">
+                    <div className="relative w-full md:w-1/3 slide-in-left">
+                      <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400 dark:text-gray-500" />
+                      <input
+                        type="text"
+                        placeholder={t.search}
+                        className="w-full py-2 pl-10 pr-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-indigo-500 focus:border-indigo-500 hover-scale"
+                        value={medSearchTerm}
+                        onChange={(e) => setMedSearchTerm(e.target.value)}
+                      />
+                    </div>
+                    <div className="flex space-x-4 slide-in-right">
+                      <button
+                        onClick={() => setSelectedAnimal('horse')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'horse' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.horse}
+                      </button>
+                      <button
+                        onClick={() => setSelectedAnimal('dog')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'dog' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.dog}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Medicine Table with Row Animations */}
+                  <div className="overflow-x-auto bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md bounce-in">
+                    <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                      <thead className="bg-gray-50 dark:bg-gray-700 fade-in">
+                        <tr>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.medName}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.medType}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.safeDose}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.medRoute}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.notes}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                        {filteredMeds.map((med, index) => (
+                          <tr key={med.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 stagger-fade" style={{ animationDelay: `${index * 0.1}s` }}>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200 fade-in">
+                              {language === 'hindi' ? med.nameHi : med.nameEn}
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{med.type}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{med.safeDose}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{med.route}</td>
+                            <td className="px-6 py-4 whitespace-normal text-sm text-gray-500 dark:text-gray-400 slide-in-left">
+                              {language === 'hindi' ? med.notesHi : med.notesEn}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    {filteredMeds.length === 0 && (
+                      <p className="text-center py-4 text-gray-500 dark:text-gray-400 fade-in">{t.noResults}</p>
+                    )}
+                  </div>
+                </div>
+              );
+          };
+
+          // 4. Render Vaccination Schedule (Table Rows Animate)
+          const RenderVaccinationTab = () => {
+              const schedule = vaccinationSchedules[selectedAnimal];
+
+              return (
+                <div key={tabAnimationKey} className="p-4 max-w-4xl mx-auto tab-slide">
+                  <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-4 flex items-center rotate-in">
+                    <Syringe className="w-6 h-6 mr-2 icon-spin" /> {t.vaccination} ({t[selectedAnimal]})
+                  </h2>
+
+                  {/* Animal Switch */}
+                  <div className="flex space-x-4 mb-6 fade-in">
+                      <button
+                        onClick={() => setSelectedAnimal('horse')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'horse' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.horse}
+                      </button>
+                      <button
+                        onClick={() => setSelectedAnimal('dog')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'dog' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.dog}
+                      </button>
+                  </div>
+
+                  {/* Schedule Table */}
+                  <div className="overflow-x-auto bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md bounce-in">
+                    <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                      <thead className="bg-gray-50 dark:bg-gray-700 fade-in">
+                        <tr>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.schedule}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.primary}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.booster}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.urgency}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                        {schedule.map((vac, index) => (
+                          <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700 stagger-fade" style={{ animationDelay: `${index * 0.1}s` }}>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200 fade-in">
+                              {language === 'hindi' ? vac.nameHi : vac.nameEn}
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{vac.primary}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{vac.booster}</td>
+                            <td className="px-6 py-4 whitespace-nowrap">
+                              <span className={`text-xs px-2 py-0.5 rounded-full text-white ${getUrgencyColor(vac.urgency)} pulse-glow`}>
+                                {t[vac.urgency]}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              );
+          };
+
+          // 5. Render Emergency Protocols (Cards Animate)
+          const RenderEmergencyTab = () => (
+            <div key={tabAnimationKey} className="p-4 max-w-3xl mx-auto tab-slide">
+              <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-6 flex items-center rotate-in">
+                <Ambulance className="w-6 h-6 mr-2 icon-spin" /> {t.emergency}
+              </h2>
+
+              <div className="space-y-6">
+                {Object.keys(emergencyProtocols).map((key, index) => {
+                    const protocol = emergencyProtocols[key];
+                    return (
+                        <div key={key} className="bg-red-50 dark:bg-red-900/20 p-5 rounded-lg border border-red-200 dark:border-red-700 shadow-md stagger-fade card-flip" style={{ animationDelay: `${index * 0.2}s` }}>
+                            <h3 className="text-xl font-bold text-red-700 dark:text-red-300 mb-2 flex items-center bounce-in">
+                                <Heart className="w-5 h-5 mr-2 pulse-glow" /> {language === 'hindi' ? protocol.titleHi : protocol.titleEn}
+                            </h3>
+                            <p className="text-gray-700 dark:text-gray-300 font-semibold fade-in">{t.action}:</p>
+                            <p className="text-gray-600 dark:text-gray-400 mt-1 slide-in-left">
+                                {language === 'hindi' ? protocol.protocolHi : protocol.protocolEn}
+                            </p>
+                        </div>
+                    );
+                })}
+                
+                {/* Add Contact Info */}
+                <div className="bg-indigo-50 dark:bg-indigo-900/20 p-5 rounded-lg border border-indigo-200 dark:border-indigo-700 shadow-md text-center stagger-fade bounce-in">
+                  <p className="text-lg font-bold text-indigo-800 dark:text-indigo-200 rotate-in">स्थानीय पशु चिकित्सक को तुरंत कॉल करें।</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 fade-in">Local Vet: XXX-XXX-XXXX | Emergency: 108</p>
+                </div>
+              </div>
+            </div>
+          );
+
+          // 6. Render Vitals Monitor (Cards with Flip and Glow)
+          const RenderVitalsTab = () => {
+              const vitals = vitalsData[selectedAnimal];
+
+              const VitalsCard = ({ title, value, icon: Icon, color, notes }) => (
+                  <div className={`p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg border-t-4 ${color} flex flex-col items-center text-center stagger-fade card-flip pulse-glow`}>
+                      <Icon className={`w-8 h-8 mb-3 ${color.replace('border-', 'text-')} icon-spin`} />
+                      <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase fade-in">{title}</h3>
+                      <p className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-1 bounce-in">{value}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 slide-in-left">{notes}</p>
+                  </div>
+              );
+
+              return (
+                  <div key={tabAnimationKey} className="p-4 max-w-4xl mx-auto tab-slide">
+                      <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-6 flex items-center rotate-in">
+                          <Activity className="w-6 h-6 mr-2 icon-spin" /> {t.vitals} ({t[selectedAnimal]})
+                      </h2>
+                      
+                      {/* Animal Switch */}
+                      <div className="flex space-x-4 mb-6 fade-in">
+                          <button
+                            onClick={() => setSelectedAnimal('horse')}
+                            className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'horse' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                          >
+                            {t.horse}
+                          </button>
+                          <button
+                            onClick={() => setSelectedAnimal('dog')}
+                            className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'dog' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                          >
+                            {t.dog}
+                          </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                          <VitalsCard title={t.normalTemp} value={vitals.temp} icon={Thermometer} color="border-red-500" notes={vitals.notes || ''} />
+                          <VitalsCard title={t.normalPulse} value={vitals.pulse} icon={Heart} color="border-blue-500" notes={vitals.notes || ''} />
+                          <VitalsCard title={t.normalResp} value={vitals.resp} icon={Hand} color="border-green-500" notes={vitals.notes || ''} />
+                      </div>
+                      
+                      <div className="mt-8 p-4 bg-yellow-100 dark:bg-yellow-900/20 border-l-4 border-yellow-500 rounded-lg slide-in-right">
+                          <p className="font-semibold text-yellow-800 dark:text-yellow-200 bounce-in">Note:</p>
+                          <p className="text-sm text-yellow-700 dark:text-yellow-300 stagger-fade">माप (Vitals) जानवर की उम्र, नस्ल और माहौल के आधार पर बदल सकते हैं। शांत अवस्था में रीडिंग लें।</p>
+                      </div>
+                  </div>
+              );
+          };
+          
+          // 7. Render Zoonotic Tab
+          const RenderZoonoticTab = () => <RenderDiseaseTab />;
+
+          // 8. Render Nutrition Advice (Cards with Bounce)
+          const RenderNutritionTab = () => {
+              const adviceList = nutritionAdvice[selectedAnimal];
+
+              const AdviceCard = ({ title, advice }) => (
+                  <div className="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md border-l-4 border-yellow-500 stagger-fade bounce-in">
+                      <h3 className="text-lg font-bold text-yellow-700 dark:text-yellow-300 mb-1 flex items-center rotate-in">
+                          <Soup className="w-5 h-5 mr-2 pulse-glow" /> {title}
+                      </h3>
+                      <p className="text-gray-700 dark:text-gray-300 fade-in">{advice}</p>
+                  </div>
+              );
+              
+              const GeneralAdviceCard = ({ title, advice }) => (
+                  <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg shadow-md border-l-4 border-green-500 stagger-fade card-flip">
+                      <h3 className="text-lg font-bold text-green-700 dark:text-green-300 mb-1 flex items-center bounce-in">
+                          <Bell className="w-5 h-5 mr-2 icon-spin" /> {title}
+                      </h3>
+                      <p className="text-gray-700 dark:text-gray-300 slide-in-left">{advice}</p>
+                  </div>
+              );
+
+              return (
+                  <div key={tabAnimationKey} className="p-4 max-w-4xl mx-auto tab-slide">
+                      <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-6 flex items-center rotate-in">
+                          <Scale className="w-6 h-6 mr-2 icon-spin" /> {t.nutrition} ({t[selectedAnimal]})
+                      </h2>
+                      
+                      {/* Animal Switch */}
+                      <div className="flex space-x-4 mb-6 fade-in">
+                          <button
+                            onClick={() => setSelectedAnimal('horse')}
+                            className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'horse' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                          >
+                            {t.horse}
+                          </button>
+                          <button
+                            onClick={() => setSelectedAnimal('dog')}
+                            className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'dog' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                          >
+                            {t.dog}
+                          </button>
+                      </div>
+
+                      <div className="space-y-4">
+                          {adviceList.map((advice, index) => (
+                              <AdviceCard 
+                                key={index} 
+                                title={language === 'hindi' ? advice.titleHi : advice.titleEn} 
+                                advice={language === 'hindi' ? advice.adviceHi : advice.adviceEn}
+                                style={{ animationDelay: `${index * 0.1}s` }}
+                              />
+                          ))}
+                          
+                          <GeneralAdviceCard 
+                              title={t.careAdvice} 
+                              advice={language === 'hindi' ? t.adviceGeneral : t.adviceGeneral}
+                          />
+                      </div>
+                  </div>
+              );
+          };
+
+          // 9. Render Abbreviations (Rows Animate)
+          const RenderAbbreviationsTab = () => (
+            <div key={tabAnimationKey} className="p-4 max-w-3xl mx-auto tab-slide">
+              <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-6 flex items-center rotate-in">
+                <FileText className="w-6 h-6 mr-2 icon-spin" /> {t.abbreviations}
+              </h2>
+              <div className="overflow-x-auto bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 bounce-in">
+                  <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                    <thead className="bg-gray-50 dark:bg-gray-700 fade-in">
+                      <tr>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Term</th>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.notes} / Full Form</th>
+                      </tr>
+                    </thead>
+                    <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                      {abbreviationsData.map((abbr, index) => (
+                        <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700 stagger-fade" style={{ animationDelay: `${index * 0.1}s` }}>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200 fade-in">{abbr.term}</td>
+                          <td className="px-6 py-4 whitespace-normal text-sm text-gray-500 dark:text-gray-400 slide-in-left">{abbr.full}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+            </div>
+          );
+
+          // 10. Render Breeds Tab (Cards with Flip)
+          const RenderBreedsTab = () => {
+              const breeds = breedInfo[selectedAnimal];
+
+              return (
+                <div key={tabAnimationKey} className="p-4 max-w-4xl mx-auto tab-slide">
+                  <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-6 flex items-center rotate-in">
+                    <PawPrint className="w-6 h-6 mr-2 icon-spin" /> {t.breeds} ({t[selectedAnimal]})
+                  </h2>
+
+                  {/* Animal Switch */}
+                  <div className="flex space-x-4 mb-6 fade-in">
+                      <button
+                        onClick={() => setSelectedAnimal('horse')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'horse' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.horse}
+                      </button>
+                      <button
+                        onClick={() => setSelectedAnimal('dog')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'dog' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.dog}
+                      </button>
+                  </div>
+
+                  {/* Breed Cards with Animations */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {breeds.map((breed, index) => (
+                      <div key={breed.id} className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 stagger-fade card-flip hover-scale" style={{ animationDelay: `${index * 0.1}s` }}>
+                        <h3 className="text-lg font-bold text-gray-900 dark:text-gray-200 mb-2 bounce-in">
+                          {language === 'hindi' ? breed.nameHi : breed.nameEn}
+                        </h3>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-1 fade-in"><strong>{t.breedOrigin}:</strong> {language === 'hindi' ? breed.originHi : breed.originEn}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-1 slide-in-left"><strong>{t.breedTraits}:</strong> {language === 'hindi' ? breed.traitsHi : breed.traitsEn}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 slide-in-right"><strong>{t.breedCare}:</strong> {language === 'hindi' ? breed.careHi : breed.careEn}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+          };
+
+          // 11. Render First Aid Kit Tab (Rows Animate)
+          const RenderFirstAidTab = () => {
+              const kitItems = firstAidKit[selectedAnimal];
+
+              return (
+                <div key={tabAnimationKey} className="p-4 max-w-4xl mx-auto tab-slide">
+                  <h2 className="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-6 flex items-center rotate-in">
+                    <Bandage className="w-6 h-6 mr-2 icon-spin" /> {t.firstAid} ({t[selectedAnimal]})
+                  </h2>
+
+                  {/* Animal Switch */}
+                  <div className="flex space-x-4 mb-6 fade-in">
+                      <button
+                        onClick={() => setSelectedAnimal('horse')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'horse' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.horse}
+                      </button>
+                      <button
+                        onClick={() => setSelectedAnimal('dog')}
+                        className={`px-4 py-2 rounded-full font-semibold transition hover-scale ${selectedAnimal === 'dog' ? 'bg-indigo-600 text-white pulse-glow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-800'}`}
+                      >
+                        {t.dog}
+                      </button>
+                  </div>
+
+                  {/* Kit Table */}
+                  <div className="overflow-x-auto bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 bounce-in">
+                    <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                      <thead className="bg-gray-50 dark:bg-gray-700 fade-in">
+                        <tr>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.firstAidEssentials}</th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{t.firstAidUsage}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                        {kitItems.map((item, index) => (
+                          <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700 stagger-fade" style={{ animationDelay: `${index * 0.1}s` }}>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200 fade-in">
+                              {language === 'hindi' ? item.itemHi : item.itemEn}
+                            </td>
+                            <td className="px-6 py-4 whitespace-normal text-sm text-gray-500 dark:text-gray-400 slide-in-left">
+                              {language === 'hindi' ? item.usageHi : item.usageEn}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              );
+          };
+
+          // New: Home Tab (Simple Animated Overview)
+          const RenderHomeTab = () => (
+            <div key={tabAnimationKey} className="p-6 max-w-4xl mx-auto text-center tab-slide">
+              <h2 className="text-3xl font-bold text-indigo-700 dark:text-indigo-300 mb-4 rotate-in">
+                <Home className="w-8 h-8 mx-auto mb-2 icon-spin" /> {t.home}
+              </h2>
+              <p className="text-lg text-gray-700 dark:text-gray-300 mb-8 fade-in">
+                {language === 'hindi' ? 'स्वागत है पशु चिकित्सा सहायक में! यह ऐप घोड़ों और कुत्तों के स्वास्थ्य के लिए डिज़ाइन किया गया है। सभी टैब्स एक्सप्लोर करें।' : 'Welcome to Animal Health Assistant! Designed for horse and dog health management. Explore all tabs.'}
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {[
+                  { icon: BookOpen, label: t.diseases, color: 'bg-red-100' },
+                  { icon: Calculator, label: t.doseCalc, color: 'bg-blue-100' },
+                  { icon: Syringe, label: t.vaccination, color: 'bg-green-100' },
+                  { icon: Ambulance, label: t.emergency, color: 'bg-yellow-100' }
+                ].map((item, index) => (
+                  <div key={index} className={`p-4 rounded-lg ${item.color} dark:bg-opacity-20 stagger-fade hover-scale`} style={{ animationDelay: `${index * 0.2}s` }}>
+                    <item.icon className="w-8 h-8 mx-auto mb-2 text-indigo-600 pulse-glow" />
+                    <p className="font-semibold text-gray-800 dark:text-gray-200">{item.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+
+          // --- Main Render Function (Added Home Tab) ---
+
+          const renderContent = () => {
+            switch (activeTab) {
+              case 'home':
+                return <RenderHomeTab />;
+              case 'diseases':
+                return <RenderDiseaseTab />;
+              case 'doseCalc':
+                return <RenderDoseCalcTab />;
+              case 'medicineDb':
+                return <RenderMedicineDBTab />;
+              case 'vaccination':
+                return <RenderVaccinationTab />;
+              case 'emergency':
+                return <RenderEmergencyTab />;
+              case 'vitals':
+                return <RenderVitalsTab />;
+              case 'zoonotic':
+                return <RenderZoonoticTab />;
+              case 'nutrition':
+                return <RenderNutritionTab />;
+              case 'abbreviations':
+                return <RenderAbbreviationsTab />;
+              case 'breeds':
+                return <RenderBreedsTab />;
+              case 'firstAid':
+                return <RenderFirstAidTab />;
+              default:
+                return <RenderDiseaseTab />;
+            }
+          };
+
+          return (
+            <div className="min-h-screen bg-gray-100 dark:bg-gray-900 font-sans transition-colors duration-300">
+              {/* Header */}
+              <header className="bg-indigo-700 dark:bg-indigo-800 text-white shadow-lg p-4 fade-in">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
+                  <div className="flex items-center space-x-4">
+                    <h1 className="text-3xl font-extrabold bounce-in">{t.title}</h1>
+                    <p className="text-sm opacity-80 mt-1 hidden md:block slide-in-right">{t.subtitle}</p>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    {/* Global Search */}
+                    <div className="relative hidden md:block slide-in-left">
+                      <Search className="absolute left-3 top-3 w-4 h-4 text-white" />
+                      <input
+                        type="text"
+                        placeholder={`${t.search} Globally...`}
+                        className="py-2 pl-10 pr-4 bg-indigo-600 text-white border border-indigo-500 rounded-md focus:ring-white focus:border-white hover-scale"
+                        value={globalSearchTerm}
+                        onChange={(e) => setGlobalSearchTerm(e.target.value)}
+                      />
+                    </div>
+                    {/* Language Switch */}
+                    <select
+                      value={language}
+                      onChange={(e) => {
+                        setLanguage(e.target.value);
+                        setSelectedDisease(null);
+                        setCalculatedDose(null);
+                      }}
+                      className="bg-indigo-600 text-white border-none rounded-md p-2 text-sm focus:ring-white hover-scale"
+                    >
+                      <option value="hindi">हिन्दी</option>
+                      <option value="english">English</option>
+                    </select>
+                    {/* Dark Mode Toggle */}
+                    <button
+                      onClick={() => setDarkMode(!darkMode)}
+                      className="p-2 rounded-md bg-indigo-600 hover:bg-indigo-500 transition hover-scale"
+                      title={darkMode ? t.lightMode : t.darkMode}
+                    >
+                      {darkMode ? <SunMedium className="w-5 h-5 icon-spin" /> : <Moon className="w-5 h-5 icon-spin" />}
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              {/* Tabs / Navigation (Buttons with Hover Animations) */}
+              <nav className="bg-white dark:bg-gray-800 shadow-md">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="flex space-x-2 sm:space-x-4 overflow-x-auto py-2">
+                    {[
+                      { id: 'home', label: t.home, icon: Home },
+                      { id: 'diseases', label: t.diseases, icon: BookOpen },
+                      { id: 'vitals', label: t.vitals, icon: Thermometer },
+                      { id: 'doseCalc', label: t.doseCalc, icon: Calculator },
+                      { id: 'medicineDb', label: t.medicineDb, icon: Pill },
+                      { id: 'vaccination', label: t.vaccination, icon: Syringe },
+                      { id: 'nutrition', label: t.nutrition, icon: Scale },
+                      { id: 'zoonotic', label: t.zoonotic, icon: Waves },
+                      { id: 'breeds', label: t.breeds, icon: PawPrint },
+                      { id: 'firstAid', label: t.firstAid, icon: Bandage },
+                      { id: 'emergency', label: t.emergency, icon: Ambulance },
+                      { id: 'abbreviations', label: t.abbreviations, icon: FileText },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        onClick={() => {
+                          setActiveTab(tab.id);
+                          setSelectedDisease(null); 
+                          setSearchTerm(''); 
+                          if (tab.id !== 'zoonotic') {
+                              setCategoryFilter('all');
+                          }
+                        }}
+                        className={`flex items-center px-3 py-2 text-sm font-medium rounded-md transition duration-150 whitespace-nowrap stagger-fade hover-scale ${
+                          activeTab === tab.id
+                            ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border-b-2 border-indigo-600 dark:border-indigo-400 pulse-glow'
+                            : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                        }`}
+                      >
+                        <tab.icon className="w-5 h-5 mr-1" />
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </nav>
+
+              {/* Main Content Area */}
+              <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+                {renderContent()}
+              </main>
+
+              {/* Footer with Disclaimer */}
+              <footer className="bg-gray-200 dark:bg-gray-800 text-center p-4 text-sm text-gray-600 dark:text-gray-400 mt-8 fade-in">
+                <p>{t.disclaimer}</p>
+                <p className="mt-1">© 2025 xAI Enhanced Pro Edition with Advanced Animations</p>
+              </footer>
+            </div>
+          );
+        };
+
+        // Render the application to the root element
+        ReactDOM.createRoot(document.getElementById('root')).render(<VetApp />);
+    </script>
+</body>
+</html>
